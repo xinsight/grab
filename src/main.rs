@@ -7,8 +7,12 @@ use std::process;
 
 #[derive(Parser)]
 #[command(name = "grab")]
-#[command(about = "A fast grep-like tool using memory-mapped I/O")]
+#[command(version, about = "A fast grep-like tool using memory-mapped I/O", disable_version_flag = true)]
 struct Cli {
+    /// Print version
+    #[arg(short = 'v', long = "version", action = clap::ArgAction::Version)]
+    version: (),
+
     /// The regex pattern to search for
     pattern: String,
 
